@@ -11,6 +11,35 @@ use App\Http\Controllers\Admin\ScheduleController;
 use App\Http\Controllers\Admin\MailingController;
 use App\Http\Controllers\Admin\WebhookLogController;
 
+Route::get('/public/lavita/{path?}', function (?string $path = null) {
+    $base = realpath(public_path('lavita'));
+    abort_unless($base, 404);
+
+    $relative = ltrim(str_replace('\\', '/', (string) $path), '/');
+    abort_if(str_contains($relative, '..'), 404);
+
+    $target = $relative === '' ? $base : realpath($base.DIRECTORY_SEPARATOR.$relative);
+    abort_if(
+        $target === false
+        || ($target !== $base && !str_starts_with($target, $base.DIRECTORY_SEPARATOR)),
+        404
+    );
+
+    if (is_dir($target)) {
+        $prefix = '/public/lavita'.($relative === '' ? '' : '/'.$relative);
+        if (!str_ends_with(request()->getPathInfo(), '/')) {
+            return redirect($prefix.'/');
+        }
+
+        $index = $target.DIRECTORY_SEPARATOR.'index.html';
+        abort_unless(is_file($index), 404);
+
+        return response()->file($index);
+    }
+
+    return response()->file($target);
+})->where('path', '.*');
+
 Route::get('/', [AuthController::class, 'showLogin'])->name('admin.login');
 Route::post('/', [AuthController::class, 'login'])->name('admin.login.submit');
 

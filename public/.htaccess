@@ -5,12 +5,21 @@
 
     RewriteEngine On
 
+    # Сайт в public/lavita по адресу /public/lavita, если корень сервера — каталог public
+    RewriteRule ^public/lavita$ /public/lavita/ [R=301,L]
+    RewriteRule ^public/lavita/$ lavita/index.html [L]
+    RewriteRule ^public/lavita/kedrovka$ /public/lavita/kedrovka/ [R=301,L]
+    RewriteRule ^public/lavita/kedrovka/$ lavita/kedrovka/index.html [L]
+    RewriteCond %{REQUEST_URI} !\.\.
+    RewriteRule ^public/lavita/(.+)$ lavita/$1 [L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
     # Redirect Trailing Slashes If Not A Folder...
     RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} !^/public/lavita
     RewriteCond %{REQUEST_URI} (.+)/$
     RewriteRule ^ %1 [L,R=301]
 

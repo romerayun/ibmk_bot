@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <script>
+  (function () {
+    var path = location.pathname;
+    var leaf = path.split('/').pop();
+    if (!path.endsWith('/')) path = /\.[a-z0-9]+$/i.test(leaf) ? path.replace(/[^/]+$/, '') : path + '/';
+    document.write('<base href="' + path + '">');
+  })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ed">
+  <meta name="description" content="Кедровка — творческая студия в Иркутске. Рисунок, живопись, мастер-классы и творческие праздники для детей и взрослых.">
+  <title>Кедровка — творческая студия в Иркутске | Лавита</title>
+  <link rel="stylesheet" href="../base.css">
+  <link rel="stylesheet" href="../redesign.css">
+</head>
+<body>
+<a class="skip" href="#studio-main">К содержанию</a>
+<header class="top">
+  <div class="wrap navrow">
+    <a class="wordmark" href="../#home" aria-label="Лавита, главная"><strong>Лавита<i aria-hidden="true">.</i></strong><small>Мини-отель<br>Иркутск</small></a>
+    <nav class="nav" id="nav" aria-label="Главное меню">
+      <a href="../#rooms">Номера</a><a href="../#about">О нас</a><a href="../#services">Услуги</a><a href="../#journal">Статьи</a><a href="../#reviews">Отзывы</a><a href="./" aria-current="page">Кедровка</a><a href="../#contacts">Контакты</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-phone" href="tel:+79333522883" aria-label="Позвонить в отель"><img class="icon" alt="" aria-hidden="true" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAB/0lEQVR42u2bW67CMAxEmywFCbH/5SAktsL9QkIV9DqJx6/OSPwgWvDpJHFis20URVEURVEURVHWato3vN4ur/17j/uzVQXY0fCO3ifAAUhVIfaN8gcodVdFF3YreFUhugzhShBhACunLmoA/3PSEcQqLoQP4eoQO8J9I8M3O0STRYRbOQX3VR3KpmlMRYjdwn1MYzgf4gFKwXArB0q8szqzE54xwF/Bzg7N7HNi93RfhQWlE15ggJWLSUsAJfPgWRJuJtIRAR65j4m0gstYEwHkg3TgSV0IXUTOcLzl2tpx6qKSdB6sPpTZXBQVoLULr7fL6/1KBVBaKEIuKHtolhBVHKhRbZt1j3dXbEM64RtkSWDa9RWk+1XnQMkPlXxG4sYRhyHdCHky0kPUWTdGKh+YHibsA59x48o5I8KJ0K3WyHH+anCf99ScZ0Mm0tp/xtlfK3V2eAdKfuiqG1dTqFUnNi/HaUDUSndWIDbPYbsCcjRolBvN5sDZeenbdTOBouZF8wNPyxXS4vtDljWRO4fH/dk0H5BLGiMJwuNoKg1Abzdqdk24n0hbQ9RuOQlVNUMvMIh+nXBlRwTEEom0NkStE5gUWzk0xF9QLFrswncOIFbh9HmgV7CI+6UorGsFjdgipm3+GR3aqP11qe6p6v8IKLEAURRFURRFURSloD//uHBvP2uhzAAAAABJRU5ErkJggg=="></a>
+      <a class="btn btn-primary nav-book" href="../#rooms">Номера отеля</a>
+      <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Открыть меню"><img class="icon" alt="" aria-hidden="true" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAAaUlEQVR42u3YMQ6AIBBFQeQoJsb7H4eQcBXp6dSwBcz027xs9VMCAAAAAABY3/Hl6LrPZ9UgtbRXTbIf+kdAAQUUEAAAANiHRXpgkQ4moIACCggAAADswyI9sEgHE1BAAQUEAAAAAABm66k/DCJiQFH8AAAAAElFTkSuQmCC"></button>
+    </div>
+  </div>
+</header>
+<main class="sub wrap studio-main" id="studio-main">
+  <a class="textlink back" href="../#home">На главную</a>
+  <div class="studio-hero">
+    <div class="studio-intro">
+      <h1>Кедровка</h1>
+      <p class="studio-lead">Творческая студия в Иркутске</p>
+      <p>Здесь дети и взрослые учатся рисовать, пробуют себя в живописи и приходят на мастер-классы. В студии также помогают подготовиться к поступлению в художественную школу или колледж.</p>
+      <a class="btn btn-primary" href="https://vk.ru/studiakedrovka" target="_blank" rel="noopener">Студия ВКонтакте</a>
+    </div>
+    <figure class="studio-image">
+      <img src="../media/kedrovka-workshop.webp" alt="Участница занятия рисует за столом в студии «Кедровка»" width="1000" height="750" fetchpriority="high">
+      <figcaption><a href="https://novadacha.ru/shops/tvorcheskaya-studiya-kedrovka/" target="_blank" rel="noopener">Фото из карточки студии</a></figcaption>
+    </figure>
+  </div>
+
+  <section class="studio-program" aria-labelledby="studio-program-title">
+    <h2 id="studio-program-title">Занятия и события</h2>
+    <div class="studio-cards">
+      <article><h3>Рисунок и живопись</h3><p>Уроки для детей и взрослых, в том числе подготовка к вступительным испытаниям.</p></article>
+      <article><h3>Мастер-классы</h3><p>Творческие встречи, на которых можно попробовать новую технику.</p></article>
+      <article><h3>Праздники в студии</h3><p>Творческие дни рождения и занятия для команд.</p></article>
+    </div>
+  </section>
+
+  <section class="studio-contact" aria-labelledby="studio-contact-title">
+    <div>
+      <h2 id="studio-contact-title">Адрес и запись</h2>
+      <p>Иркутск, Байкальский тракт, 12А<br>ТРЦ «Новая Дача», этаж −1</p>
+    </div>
+    <div class="studio-contact-links">
+      <a class="btn btn-primary" href="https://vk.ru/studiakedrovka" target="_blank" rel="noopener">Узнать расписание</a>
+      <a class="btn btn-plain" href="tel:+79641162079">+7 (964) 116-20-79</a>
+      <a class="textlink" href="https://novadacha.ru/shops/tvorcheskaya-studiya-kedrovka/" target="_blank" rel="noopener">Схема ТРЦ</a>
+    </div>
+  </section>
+</main>
+<footer class="studio-footer">
+  <div class="wrap"><a class="wordmark" href="../#home" aria-label="Лавита, главная"><strong>Лавита<i aria-hidden="true">.</i></strong></a></div>
+</footer>
+<script>
+const menu = document.querySelector('.menu-toggle');
+const nav = document.querySelector('#nav');
+function setMenu(open) {
+  nav.classList.toggle('is-open',open);
+  menu.setAttribute('aria-expanded',String(open));
+  menu.setAttribute('aria-label',open ? 'Закрыть меню' : 'Открыть меню');
+}
+menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')==='false'));
+nav.addEventListener('click',event=>{if(event.target.closest('a')) setMenu(false);});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && nav.classList.contains('is-open')){
+    setMenu(false);
+    menu.focus();
+  }
+});
+</script>
+</body>
+</html>
